@@ -260,6 +260,18 @@ OPENAI_MODEL=anthropic/claude-3.5-sonnet
 - `anthropic/claude-sonnet-4.5` - Excellent reasoning, good with financial data
 - `anthropic/claude-haiku-4.5` - Fast and cost-effective
 
+### TrustedRouter (OpenAI-compatible)
+
+[TrustedRouter](https://trustedrouter.com/?utm_source=sure) serves models from many vendors behind one API key ([create one](https://trustedrouter.com/console/api-keys?utm_source=sure)):
+
+```bash
+OPENAI_ACCESS_TOKEN=your-trustedrouter-api-key
+OPENAI_URI_BASE=https://api.trustedrouter.com/v1
+OPENAI_MODEL=google/gemini-3.8-flash
+```
+
+Any chat model from its [model list](https://api.trustedrouter.com/v1/models) works as `OPENAI_MODEL`, for example `anthropic/claude-haiku-5.5`, `openai/gpt-4.1` or `deepseek/deepseek-v4-flash`. For the chat assistant, choose one whose `supported_parameters` include `tools`.
+
 ### Jev (TypeSafe) for categorization
 
 Jev is a decision model: it picks each transaction's category from your list and reports a calibrated confidence, instead of generating text. It only categorizes; chat, merchant detection and PDF import keep using the LLM provider.
@@ -2128,6 +2140,7 @@ Upgrading: deployments that set only the URL and token keep working. When no age
 - [OpenAI Documentation](https://platform.openai.com/docs)
 - [Ollama Documentation](https://github.com/ollama/ollama)
 - [OpenRouter Documentation](https://openrouter.ai/docs)
+- [TrustedRouter Documentation](https://trustedrouter.com/docs?utm_source=sure)
 - [Langfuse Documentation](https://langfuse.com/docs)
 - [Sure GitHub Repository](https://github.com/we-promise/sure)
 
